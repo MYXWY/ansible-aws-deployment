@@ -1,0 +1,19 @@
+---
+
+- name: deploy web server on aws ec2
+  hosts: webserver
+  become: true
+  tasks: 
+    - name: install nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+    - name: start and enable nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+    - name: deploy index.html
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /usr/share/nginx/html/index.html
